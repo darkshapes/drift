@@ -11,7 +11,7 @@ compatibility:
 
 Drift coordinates distributed model training across geo-distributed nodes using encrypted peer-to-peer (p2p) networking via [iroh](https://github.com/n0-computer/iroh). Unlike traditional distributed training that shares gradients and tensor products over the network, each node on this fork trains independently at its own pace without behaving as if it were a tightly synchronized datacenter cluster.
 
-This project inherits a substantial amount of code, credit to [selimozten](https://github.com/selimozten/drift-train). 
+This project inherits a substantial amount of code from original work credit [selimozten](https://github.com/selimozten/drift-train). 
 
 ## Setup
 
