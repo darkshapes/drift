@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: blessing
 use drift_proto::{DriftMessage, ShardAssignment};
 use std::collections::{HashMap, VecDeque};
 use serde::{Deserialize, Serialize};

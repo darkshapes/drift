@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: blessing
 //! Control message parsing/formatting for the Python subprocess IPC protocol.
 //!
 //! Messages are newline-delimited text on stdin/stdout:

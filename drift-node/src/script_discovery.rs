@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: blessing
 use std::path::{Path, PathBuf};
 use anyhow::{Context, Result};
 

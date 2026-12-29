@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: blessing
 use std::collections::{HashMap, VecDeque};
 use std::env;
 use std::path::PathBuf;
@@ -160,11 +161,11 @@ impl LocalShardState {
 
     pub fn save_to_disk(&self, node_id: &str) -> anyhow::Result<()> {
         let path = Self::local_cache_path(node_id);
-        
+
         if let Some(parent) = path.parent() {
             fs::create_dir_all(parent)?;
         }
-        
+
         let file = fs::File::create(&path)?;
         let writer = BufWriter::new(file);
         serde_json::to_writer(writer, self)?;
@@ -173,11 +174,11 @@ impl LocalShardState {
 
     pub fn load_from_disk(node_id: &str) -> anyhow::Result<Option<Self>> {
         let path = Self::local_cache_path(node_id);
-        
+
         if !path.exists() {
             return Ok(None);
         }
-        
+
         let file = fs::File::open(&path)?;
         let reader = BufReader::new(file);
         let state: LocalShardState = serde_json::from_reader(reader)?;
@@ -355,7 +356,7 @@ pub enum DriftMessage {
     Heartbeat { uptime_secs: u64 },
     /// Coordinator signals training is complete.
     TrainComplete,
-    
+
     /// Coordinator signals nodes to begin training (after commit verification).
     TrainingReady,
 
@@ -364,7 +365,7 @@ pub enum DriftMessage {
 
     /// Node sends commit info for verification.
     RepoCommit(RepoCommit),
-    
+
     AskForMoreWork,
     NoMoreWork,
     AssignNext(ShardAssignment),

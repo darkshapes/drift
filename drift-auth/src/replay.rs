@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: blessing
 //! Replay attack prevention for drift-auth.
 //!
 //! - Item 38: Timestamp validation (within 5min window)

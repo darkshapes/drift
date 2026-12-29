@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: blessing
 use drift_proto::{NodeInfo, ShardAssignment};
 use tracing::info;
 

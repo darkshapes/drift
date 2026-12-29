@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: blessing
 pub mod cli;
 pub mod coord;
 pub mod ipc;

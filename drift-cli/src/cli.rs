@@ -1,5 +1,4 @@
-
-
+// SPDX-License-Identifier: blessing
 use clap::{Parser, Subcommand};
 
 #[derive(Parser)]

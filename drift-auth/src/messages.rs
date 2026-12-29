@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: blessing
 //! Message structures for drift-auth multi-signature authentication.
 //!
 //! - AuthMessage: Core message format for auth requests

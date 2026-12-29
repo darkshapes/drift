@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: blessing
 //! Node-side protocol for drift-auth multi-signature authentication.
 //!
 //! - Items 17-21: Basic node protocol with keypair and MockCoordinator

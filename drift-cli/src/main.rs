@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: blessing
 mod cli;
 mod node;
 mod coord;

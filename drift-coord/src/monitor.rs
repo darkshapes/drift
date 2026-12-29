@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: blessing
 use drift_proto::TrainProgress;
 use std::collections::HashMap;
 use std::time::Instant;

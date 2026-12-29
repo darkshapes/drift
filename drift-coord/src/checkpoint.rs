@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: blessing
 use drift_proto::CheckpointInfo;
 use std::path::{Path, PathBuf};
 use tracing::{info, warn};

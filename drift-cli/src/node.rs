@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: blessing
 use anyhow::Result;
 use drift_proto::{
     read_message, write_message, DriftMessage, NodeInfo, DRIFT_ALPN, DRIFT_RING_ALPN, RepoCommit,

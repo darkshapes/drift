@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: blessing
 //! Coordinator-side authentication protocol for multi-signature consensus.
 //!
 //! Items 33-37: Coordinator protocol for collecting and broadcasting aggregates

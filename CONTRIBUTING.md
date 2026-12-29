@@ -21,7 +21,7 @@ Validate inputs and external state early. Extract common logic, prefer simple so
 
 Include this header in every rust file
 
-// SPDX-License-Identifier: MPL-2.0 AND LicenseRef-Commons-Clause-License-Condition-1.0
+// SPDX-License-Identifier: blessing
 // <!-- // /*  d a r k s h a p e s */ -->
 
 Rust Tools:

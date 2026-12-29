@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: blessing
 //! Crypto primitives for drift-auth.
 //!
 //! Uses iroh's Ed25519 keys for all cryptographic operations.

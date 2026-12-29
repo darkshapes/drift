@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: blessing
 use std::sync::Arc;
 use drift_node::{gpu, network, training};
 
@@ -209,7 +210,7 @@ async fn join(name: Option<String>) -> Result<()> {
 async fn status() -> Result<()> {
     let nvidia_gpus = gpu::detect_gpus().await?;
     let apple_gpus = gpu::detect_gpu_info().await;
-    
+
     let mut gpus: Vec<_> = nvidia_gpus;
     gpus.extend(apple_gpus);
     let driver = gpu::driver_version().await;

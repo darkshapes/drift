@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: blessing
 //! Configuration and error types for drift-auth.
 //!
 //! - AuthConfig: Configuration for multi-signature authentication

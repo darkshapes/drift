@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: blessing
 //! Drift-auth: Multi-signature broadcast authentication built on iroh's Ed25519 keys.
 //!
 //! # Design Principle

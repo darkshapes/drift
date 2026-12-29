@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: blessing
 //! Aggregator for collecting and aggregating signatures from multiple nodes.
 //!
 //! - Item 11: Aggregator struct to track collected signatures per round

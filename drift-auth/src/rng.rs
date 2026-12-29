@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: blessing
 use rand_core::RngCore;
 use rand_core::TryRngCore;
 

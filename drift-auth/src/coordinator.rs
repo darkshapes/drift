@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: blessing
 //! Coordinator-side protocol for collecting and broadcasting aggregates.
 //!
 //! - Item 33: collect_signatures_from_nodes

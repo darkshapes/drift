@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: blessing
 use anyhow::{Context, Result};
 use drift_proto::{
     read_message, write_message, DriftMessage, NodeInfo, TrainingCancel, DRIFT_ALPN,
@@ -140,11 +141,11 @@ pub async fn train(
     // Collect RepoCommit from each node
     // Phase 1: Collect all commits first (don't verify yet)
     println!("==> Stage: Consistency Verification");
-    
+
     // Phase 2: Handle partial failures - track successful/failed separately
     let mut successful_commits: Vec<(String, drift_proto::RepoCommit)> = Vec::new();
     let mut failed_nodes_list: Vec<(String, String)> = Vec::new();
-    
+
     for i in 0..connections.len() {
         let node_id = node_infos[i].node_id.clone();
         println!(
@@ -153,20 +154,20 @@ pub async fn train(
             connections.len(),
             &node_id[..12.min(node_id.len())]
         );
-        
+
         // Read with timeout (30s per node)
         let commit_start = Instant::now();
         let _received = false;
-        
+
         loop {
             if commit_start.elapsed() > Duration::from_secs(30) {
                 failed_nodes_list.push((node_id.clone(), "timeout".to_string()));
                 break;
             }
-            
+
             let elem = &mut connections[i];
             let recv = &mut elem.1;
-            
+
             match read_message(recv).await {
                 Ok(DriftMessage::RepoCommit(commit)) => {
                     successful_commits.push((node_id.clone(), commit));
@@ -183,12 +184,12 @@ pub async fn train(
             tokio::time::sleep(Duration::from_millis(100)).await;
         }
     }
-    
+
     // Handle partial failures
     for (node_id, error) in &failed_nodes_list {
         warn!("Failed to receive commit from {}: {}", node_id, error);
     }
-    
+
     // Three-way branching: all success, all failed, or partial
     if successful_commits.is_empty() {
         broadcast_training_cancel(
@@ -207,15 +208,15 @@ pub async fn train(
         );
         // Decide: proceed with subset or cancel? For now, proceed with available commits
     }
-    
+
     // Log all decrypted repocommit commit hashes from nodes
     for (node_id, commit) in &successful_commits {
         info!(node = %node_id, commit = %commit.commit, "decrypted repocommit hash");
     }
-    
+
     // Use only successful commits for verification
     let repo_commits = successful_commits;
-    
+
     if repo_commits.is_empty() {
         broadcast_training_cancel(
             &mut connections,
@@ -224,7 +225,7 @@ pub async fn train(
         ).await?;
         anyhow::bail!("No peers responded");
     }
-    
+
     // Step 3: Batch Verification - verify all commits together
     // First check commit consistency across all peers
     let commits: Vec<&String> = repo_commits.iter().map(|(_, c)| &c.commit).collect();
@@ -262,7 +263,7 @@ pub async fn train(
             let error_msg = e.to_string();
             let node_short = &node_id[..12.min(node_id.len())];
             let commit_short = &commit.commit[..8.min(commit.commit.len())];
-            
+
             let (error_type, detail) = if error_msg.contains("connection") || error_msg.contains("lost") {
                 ("CONNECTION_LOST", format!("connection to node {} lost during verification", node_short))
             } else if error_msg.contains("Invalid node ID") || error_msg.contains("invalid key") {
@@ -274,7 +275,7 @@ pub async fn train(
                     commit_short
                 ))
             };
-            
+
             error!(
                 node_id = %node_short,
                 commit = %commit_short,
@@ -283,13 +284,13 @@ pub async fn train(
                 error_type,
                 detail
             );
-            
+
             let cancel_msg = if error_type == "CONNECTION_LOST" {
                 format!("Signature verification failed for node {}: {}", node_id, e)
             } else {
                 format!("Signature verification failed for node {}: commit {} - {}", node_id, commit.commit, e)
             };
-            
+
             broadcast_training_cancel(
                 &mut connections,
                 &cancel_msg,
